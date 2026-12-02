@@ -4,7 +4,10 @@ import React, { useState } from 'react';
 
 type ApiResponse = { reporte?: string; error?: string };
 
-const checkoutUrl = process.env.NEXT_PUBLIC_POLAR_CHECKOUT_URL ?? 'https://polar.sh';
+const configuredCheckoutUrl = process.env.NEXT_PUBLIC_POLAR_CHECKOUT_URL?.trim();
+const checkoutUrl = configuredCheckoutUrl && !/^https?:\/\/polar\.sh\/?$/i.test(configuredCheckoutUrl)
+  ? configuredCheckoutUrl
+  : '/signup';
 
 export default function Page(): JSX.Element {
   const [variedadUva, setVariedadUva] = useState<string>('');
@@ -58,18 +61,18 @@ export default function Page(): JSX.Element {
       <div className="w-full max-w-4xl mx-auto space-y-8">
         <header className="text-center">
           <div className="inline-block px-4 py-2 rounded-md bg-white/40 backdrop-blur-sm">
-            <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-[#1a3324]">Viticampo</h1>
+            <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-[#1a3324]">VitiCampo</h1>
             <p className="mt-2 text-sm text-gray-700 max-w-2xl mx-auto">
-              Diagnostico agronomico de vinedos y planes de accion en 3 pasos generados por IA.
+              Diagnóstico fitosanitario con IA en 3 pasos para asesores vitícolas y viñedos.
             </p>
           </div>
         </header>
 
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
           <aside className="lg:col-span-1 bg-white shadow-md rounded-xl p-6 border border-gray-100">
-            <h2 className="text-lg font-medium text-gray-800">Plan premium</h2>
+            <h2 className="text-lg font-medium text-gray-800">Suscripción premium</h2>
             <p className="mt-2 text-sm text-gray-600">
-              Acceso ilimitado al analisis agronomico con IA para la gestión de bodegas y viñedos.
+              Diagnóstico agronómico con IA diseñado para asesores vitícolas y equipos técnicos.
             </p>
 
             <div className="mt-4">
@@ -78,24 +81,31 @@ export default function Page(): JSX.Element {
                 <span className="text-sm text-gray-500">USD / mes</span>
               </div>
               <p className="mt-3 text-sm text-gray-600">
-                Diagnóstico fitosanitario multimodal, métricas operativas y seguimiento B2B multi-tenant.
+                Diagnóstico fitosanitario multimodal y plan técnico accionable en 3 pasos.
               </p>
             </div>
 
             <a
-              href={checkoutUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/signup"
               className="mt-6 inline-block w-full text-center bg-[#1a3324] hover:bg-[#13261a] text-white px-4 py-2 rounded-md text-sm transition-colors"
-              aria-label="Ir al checkout externo en Polar.sh"
             >
-              Ir al checkout en Polar.sh
+              Probar gratis por 30 días (sin tarjeta)
+            </a>
+
+            <a
+              href={checkoutUrl}
+              target={checkoutUrl.startsWith('http') ? '_blank' : undefined}
+              rel={checkoutUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+              className="mt-3 inline-block w-full text-center rounded-md border border-[#1a3324] px-4 py-2 text-sm font-medium text-[#1a3324] transition-colors hover:bg-[#f4f7f4]"
+              aria-label="Suscribirse por $149 USD al mes"
+            >
+              Suscribirme por $149 USD/mes
             </a>
           </aside>
 
           <div className="lg:col-span-2 bg-white shadow-md rounded-xl p-6 border border-gray-100">
             <form onSubmit={handleSubmit} className="space-y-4">
-              <h3 className="text-xl font-medium text-gray-800">Analizar Vinedo</h3>
+              <h3 className="text-xl font-medium text-gray-800">Analizar Viñedo</h3>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Variedad de Uva</label>
@@ -108,21 +118,21 @@ export default function Page(): JSX.Element {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Fase Fenologica</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Fase Fenológica</label>
                 <input
                   value={faseFenologica}
                   onChange={(e) => setFaseFenologica(e.target.value)}
-                  placeholder="Ej. Veraison"
+                  placeholder="Ej. Envero"
                   className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a3324]"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Sintomas Visuales Detectados</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Síntomas Visuales Detectados</label>
                 <textarea
                   value={sintomasDetected}
                   onChange={(e) => setSintomasDetected(e.target.value)}
-                  placeholder="Describe manchas, decoloracion, pudricion, presencia de insectos, etc."
+                  placeholder="Describe manchas, decoloración, pudrición, presencia de insectos, etc."
                   rows={6}
                   className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a3324] resize-y"
                 />
@@ -136,9 +146,13 @@ export default function Page(): JSX.Element {
                   className="inline-flex items-center gap-2 bg-[#1a3324] hover:bg-[#13261a] text-white px-4 py-2 rounded-md text-sm disabled:opacity-60 transition-colors"
                   disabled={loading}
                 >
-                  {loading ? 'Analizando Vinedo...' : 'Generar Informe'}
+                  {loading ? 'Analizando Viñedo...' : 'Generar Informe'}
                 </button>
               </div>
+
+              <p className="text-xs leading-relaxed text-gray-500">
+                Herramienta de apoyo técnico. La decisión y prescripción final corresponden al ingeniero agrónomo. Tus datos son privados y confidenciales.
+              </p>
             </form>
 
             {reporte ? (
@@ -150,8 +164,43 @@ export default function Page(): JSX.Element {
           </div>
         </section>
 
+        <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-md">
+          <div className="mb-5">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1a3324]">Vista previa</p>
+            <h2 className="mt-1 text-xl font-semibold text-gray-800">Ejemplo de Diagnóstico Real (Malbec - Envero)</h2>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-[0.75fr_1.25fr]">
+            <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-amber-800">Diagnóstico técnico</p>
+              <p className="mt-2 text-sm text-gray-700">
+                Posible estrés hídrico con afectación foliar moderada. Se observan síntomas compatibles con pérdida de turgencia y clorosis incipiente.
+              </p>
+              <p className="mt-3 text-sm font-semibold text-amber-900">Severidad: moderada</p>
+            </div>
+
+            <ol className="space-y-3">
+              <li className="rounded-lg border border-gray-200 p-3 text-sm text-gray-700">
+                <span className="mr-2 font-bold text-[#1a3324]">1.</span>
+                Verificar humedad del suelo y presión hídrica antes de ajustar el riego.
+              </li>
+              <li className="rounded-lg border border-gray-200 p-3 text-sm text-gray-700">
+                <span className="mr-2 font-bold text-[#1a3324]">2.</span>
+                Confirmar con inspección foliar si existen signos de mildiu, oídio o deficiencia nutricional.
+              </li>
+              <li className="rounded-lg border border-gray-200 p-3 text-sm text-gray-700">
+                <span className="mr-2 font-bold text-[#1a3324]">3.</span>
+                Monitorear la evolución en 48 a 72 horas y aplicar únicamente acciones validadas por el ingeniero agrónomo.
+              </li>
+            </ol>
+          </div>
+        </section>
+
         <footer className="text-center text-xs text-gray-500">
-          <span>© {new Date().getFullYear()} Viticampo — Bodega Inteligente</span>
+          <p>© {new Date().getFullYear()} VitiCampo — Diagnóstico fitosanitario con IA para asesores vitícolas.</p>
+          <p className="mt-2">
+            Herramienta de apoyo técnico. La decisión y prescripción final corresponden al ingeniero agrónomo. Tus datos son privados y confidenciales.
+          </p>
         </footer>
       </div>
     </main>

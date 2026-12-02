@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     template: '%s | VitiCampo',
   },
   description:
-    'VitiCampo ayuda a viñedos y bodegas a gestionar parcelas, cosecha, costos y tareas del campo incluso sin conexión.',
-  keywords: ['viñedos', 'vitivinícola', 'PWA', 'offline', 'ERP', 'cosecha', 'trazabilidad'],
+    'VitiCampo ofrece diagnósticos fitosanitarios con IA en 3 pasos para asesores vitícolas y viñedos.',
+  keywords: ['diagnóstico fitosanitario', 'viñedos', 'asesores vitícolas', 'inteligencia artificial', 'viticultura', 'malbec'],
   manifest: '/manifest.json',
   openGraph: {
-    title: 'VitiCampo - Gestión de Viñedos y Operaciones Offline',
+    title: 'VitiCampo - Diagnóstico fitosanitario con IA para viñedos',
     description:
-      'Plataforma móvil y web para gestionar parcelas, monitoreo agronómico, cosecha y trazabilidad en entornos vitivinícolas.',
+      'Diagnóstico técnico en 3 pasos para asesores vitícolas, con apoyo de inteligencia artificial.',
     url: appUrl,
     siteName: 'VitiCampo',
     locale: 'es_AR',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'VitiCampo',
-    description: 'ERP vitivinícola offline, rápido y operativo desde el campo.',
+    description: 'Diagnóstico fitosanitario con IA en 3 pasos para asesores vitícolas.',
   },
   icons: {
     icon: '/icon.svg',
