@@ -2,10 +2,13 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { PWARegister } from '@/components/PWARegister';
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://viticampo.vercel.app';
+const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || 'https://viti-campo.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
+  alternates: {
+    canonical: 'https://viti-campo.vercel.app',
+  },
   applicationName: 'VitiCampo',
   title: {
     default: 'VitiCampo',

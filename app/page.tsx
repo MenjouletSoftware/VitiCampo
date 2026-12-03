@@ -57,150 +57,175 @@ export default function Page(): JSX.Element {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#fdfdfd] via-[#f7f9f7] to-[#f4f7f4] flex items-center justify-center py-12 px-6">
-      <div className="w-full max-w-4xl mx-auto space-y-8">
-        <header className="text-center">
-          <div className="inline-block px-4 py-2 rounded-md bg-white/40 backdrop-blur-sm">
-            <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-[#1a3324]">VitiCampo</h1>
-            <p className="mt-2 text-sm text-gray-700 max-w-2xl mx-auto">
-              Diagnóstico fitosanitario con IA en 3 pasos para asesores vitícolas y viñedos.
-            </p>
-          </div>
+    <main className="min-h-screen bg-gradient-to-b from-[#fdfdfd] via-[#f7f9f7] to-[#f4f7f4] px-6 py-12">
+      <div className="mx-auto w-full max-w-5xl space-y-10">
+        <header className="rounded-3xl border border-[#dfe6df] bg-white px-6 py-10 text-center shadow-md sm:px-10">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#68766c]">Diagnóstico fitosanitario con inteligencia artificial</p>
+          <h1 className="mx-auto mt-4 max-w-4xl font-serif text-3xl font-semibold leading-tight text-[#1a3324] sm:text-5xl">
+            Diagnosticá problemas en tu viñedo en 2 minutos, con un informe listo para el agrónomo.
+          </h1>
+          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-gray-600">
+            Cargá variedad, fase fenológica y síntomas desde el cuartel para obtener un diagnóstico fitosanitario y un plan de acción en 3 pasos.
+          </p>
+          <a
+            href="#analisis"
+            className="mt-7 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#1a3324] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#13261a]"
+          >
+            Probar gratis por 30 días (sin tarjeta)
+          </a>
         </header>
 
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          <aside className="lg:col-span-1 bg-white shadow-md rounded-xl p-6 border border-gray-100">
-            <h2 className="text-lg font-medium text-gray-800">Suscripción premium</h2>
-            <p className="mt-2 text-sm text-gray-600">
-              Diagnóstico agronómico con IA diseñado para asesores vitícolas y equipos técnicos.
-            </p>
-
-            <div className="mt-4">
-              <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold text-[#1a3324]">$149</span>
-                <span className="text-sm text-gray-500">USD / mes</span>
-              </div>
-              <p className="mt-3 text-sm text-gray-600">
-                Diagnóstico fitosanitario multimodal y plan técnico accionable en 3 pasos.
-              </p>
-            </div>
-
-            <a
-              href="/signup"
-              className="mt-6 inline-block w-full text-center bg-[#1a3324] hover:bg-[#13261a] text-white px-4 py-2 rounded-md text-sm transition-colors"
-            >
-              Probar gratis por 30 días (sin tarjeta)
-            </a>
-
-            <a
-              href={checkoutUrl}
-              target={checkoutUrl.startsWith('http') ? '_blank' : undefined}
-              rel={checkoutUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
-              className="mt-3 inline-block w-full text-center rounded-md border border-[#1a3324] px-4 py-2 text-sm font-medium text-[#1a3324] transition-colors hover:bg-[#f4f7f4]"
-              aria-label="Suscribirse por $149 USD al mes"
-            >
-              Suscribirme por $149 USD/mes
-            </a>
-          </aside>
-
-          <div className="lg:col-span-2 bg-white shadow-md rounded-xl p-6 border border-gray-100">
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <h3 className="text-xl font-medium text-gray-800">Analizar Viñedo</h3>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Variedad de Uva</label>
-                <input
-                  value={variedadUva}
-                  onChange={(e) => setVariedadUva(e.target.value)}
-                  placeholder="Ej. Malbec"
-                  className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a3324]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Fase Fenológica</label>
-                <input
-                  value={faseFenologica}
-                  onChange={(e) => setFaseFenologica(e.target.value)}
-                  placeholder="Ej. Envero"
-                  className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a3324]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Síntomas Visuales Detectados</label>
-                <textarea
-                  value={sintomasDetected}
-                  onChange={(e) => setSintomasDetected(e.target.value)}
-                  placeholder="Describe manchas, decoloración, pudrición, presencia de insectos, etc."
-                  rows={6}
-                  className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a3324] resize-y"
-                />
-              </div>
-
-              {error ? <p className="text-sm text-red-600">{error}</p> : null}
-
-              <div className="flex items-center gap-3">
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-2 bg-[#1a3324] hover:bg-[#13261a] text-white px-4 py-2 rounded-md text-sm disabled:opacity-60 transition-colors"
-                  disabled={loading}
-                >
-                  {loading ? 'Analizando Viñedo...' : 'Generar Informe'}
-                </button>
-              </div>
-
-              <p className="text-xs leading-relaxed text-gray-500">
-                Herramienta de apoyo técnico. La decisión y prescripción final corresponden al ingeniero agrónomo. Tus datos son privados y confidenciales.
-              </p>
-            </form>
-
-            {reporte ? (
-              <div className="mt-6 bg-gray-50 border border-gray-100 rounded-md p-4">
-                <h4 className="text-sm font-medium text-gray-700 mb-2">Informe Técnico</h4>
-                <pre className="whitespace-pre-line text-sm text-gray-800 font-sans">{reporte}</pre>
-              </div>
-            ) : null}
-          </div>
-        </section>
-
-        <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-md">
-          <div className="mb-5">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#1a3324]">Vista previa</p>
-            <h2 className="mt-1 text-xl font-semibold text-gray-800">Ejemplo de Diagnóstico Real (Malbec - Envero)</h2>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-[0.75fr_1.25fr]">
-            <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
+        <section className="rounded-3xl border border-gray-100 bg-white p-6 shadow-md sm:p-8">
+          <h2 className="text-2xl font-semibold text-gray-900">Ejemplo de diagnóstico (Malbec - Envero)</h2>
+          <div className="mt-6 grid gap-5 md:grid-cols-[0.75fr_1.25fr]">
+            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-amber-800">Diagnóstico técnico</p>
-              <p className="mt-2 text-sm text-gray-700">
+              <p className="mt-3 text-sm leading-relaxed text-gray-700">
                 Posible estrés hídrico con afectación foliar moderada. Se observan síntomas compatibles con pérdida de turgencia y clorosis incipiente.
               </p>
-              <p className="mt-3 text-sm font-semibold text-amber-900">Severidad: moderada</p>
+              <p className="mt-4 text-sm font-semibold text-amber-900">Severidad: moderada</p>
             </div>
 
             <ol className="space-y-3">
-              <li className="rounded-lg border border-gray-200 p-3 text-sm text-gray-700">
-                <span className="mr-2 font-bold text-[#1a3324]">1.</span>
-                Verificar humedad del suelo y presión hídrica antes de ajustar el riego.
+              <li className="rounded-xl border border-gray-200 p-4 text-sm text-gray-700">
+                <span className="font-bold text-[#1a3324]">1. Verificar...</span>{" "}
+                humedad del suelo y presión hídrica antes de ajustar el riego.
               </li>
-              <li className="rounded-lg border border-gray-200 p-3 text-sm text-gray-700">
-                <span className="mr-2 font-bold text-[#1a3324]">2.</span>
-                Confirmar con inspección foliar si existen signos de mildiu, oídio o deficiencia nutricional.
+              <li className="rounded-xl border border-gray-200 p-4 text-sm text-gray-700">
+                <span className="font-bold text-[#1a3324]">2. Confirmar...</span>{" "}
+                con inspección foliar si existen signos de mildiu, oídio o deficiencia nutricional.
               </li>
-              <li className="rounded-lg border border-gray-200 p-3 text-sm text-gray-700">
-                <span className="mr-2 font-bold text-[#1a3324]">3.</span>
-                Monitorear la evolución en 48 a 72 horas y aplicar únicamente acciones validadas por el ingeniero agrónomo.
+              <li className="rounded-xl border border-gray-200 p-4 text-sm text-gray-700">
+                <span className="font-bold text-[#1a3324]">3. Monitorear...</span>{" "}
+                la evolución en 48 a 72 horas y aplicar únicamente acciones validadas por el ingeniero agrónomo.
               </li>
             </ol>
           </div>
         </section>
 
-        <footer className="text-center text-xs text-gray-500">
-          <p>© {new Date().getFullYear()} VitiCampo — Diagnóstico fitosanitario con IA para asesores vitícolas.</p>
-          <p className="mt-2">
-            Herramienta de apoyo técnico. La decisión y prescripción final corresponden al ingeniero agrónomo. Tus datos son privados y confidenciales.
+        <section className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
+          <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-md sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#68766c]">Cómo funciona</p>
+            <h2 className="mt-2 text-2xl font-semibold text-gray-900">Simple desde el cuartel</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-2xl bg-[#f4f7f4] p-4">
+                <p className="text-lg font-bold text-[#1a3324]">1</p>
+                <p className="mt-2 text-sm font-semibold text-gray-800">Ingresá la variedad y el estado fenológico.</p>
+              </div>
+              <div className="rounded-2xl bg-[#f4f7f4] p-4">
+                <p className="text-lg font-bold text-[#1a3324]">2</p>
+                <p className="mt-2 text-sm font-semibold text-gray-800">Describí los síntomas observados.</p>
+              </div>
+              <div className="rounded-2xl bg-[#f4f7f4] p-4">
+                <p className="text-lg font-bold text-[#1a3324]">3</p>
+                <p className="mt-2 text-sm font-semibold text-gray-800">Recibí un informe y un plan en 3 pasos.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside className="rounded-3xl border border-gray-100 bg-white p-6 shadow-md sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#68766c]">Para quién es</p>
+            <h2 className="mt-2 text-xl font-semibold text-gray-900">Un apoyo técnico diario</h2>
+            <ul className="mt-4 space-y-3 text-sm text-gray-700">
+              <li>• Asesores vitícolas independientes</li>
+              <li>• Ingenieros agrónomos de campo</li>
+              <li>• Equipos técnicos de bodegas</li>
+            </ul>
+          </aside>
+        </section>
+
+        <section id="analisis" className="scroll-mt-6 rounded-3xl border border-gray-100 bg-white p-6 shadow-md sm:p-8">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <h2 className="text-2xl font-semibold text-gray-900">Analizar Viñedo</h2>
+
+            <div>
+              <label className="mb-1 block text-sm font-medium text-gray-700">Variedad de Uva</label>
+              <input
+                value={variedadUva}
+                onChange={(e) => setVariedadUva(e.target.value)}
+                placeholder="Ej. Malbec"
+                className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a3324]"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-sm font-medium text-gray-700">Fase Fenológica</label>
+              <input
+                value={faseFenologica}
+                onChange={(e) => setFaseFenologica(e.target.value)}
+                placeholder="Ej. Envero"
+                className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a3324]"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-sm font-medium text-gray-700">Síntomas Visuales Detectados</label>
+              <textarea
+                value={sintomasDetected}
+                onChange={(e) => setSintomasDetected(e.target.value)}
+                placeholder="Describe manchas, decoloración, pudrición, presencia de insectos, etc."
+                rows={6}
+                className="w-full resize-y rounded-md border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a3324]"
+              />
+            </div>
+
+            {error ? <p className="text-sm text-red-600">{error}</p> : null}
+
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#1a3324] px-4 py-2 text-sm text-white transition-colors hover:bg-[#13261a] disabled:opacity-60"
+              disabled={loading}
+            >
+              {loading ? 'Analizando Viñedo...' : 'Generar Informe'}
+            </button>
+
+            <p className="text-xs leading-relaxed text-gray-500">
+              Herramienta de apoyo técnico. La decisión y prescripción final corresponden al ingeniero agrónomo. Tus datos son privados y confidenciales.
+            </p>
+          </form>
+
+          {reporte ? (
+            <div className="mt-6 rounded-lg border border-gray-100 bg-gray-50 p-4">
+              <h3 className="mb-2 text-sm font-medium text-gray-700">Informe Técnico</h3>
+              <pre className="whitespace-pre-line font-sans text-sm text-gray-800">{reporte}</pre>
+            </div>
+          ) : null}
+        </section>
+
+        <section className="rounded-3xl border border-[#dfe6df] bg-white p-6 text-center shadow-md sm:p-8">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#68766c]">Precio y condiciones</p>
+          <p className="mt-3 text-4xl font-black text-[#1a3324]">$149 USD/mes</p>
+          <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-gray-600">
+            Incluye 30 días de prueba gratuita sin tarjeta. Al finalizar el mes de prueba podés suscribirte o cancelar en cualquier momento con un clic sin compromiso.
           </p>
+          <a
+            href={checkoutUrl}
+            target={checkoutUrl.startsWith('http') ? '_blank' : undefined}
+            rel={checkoutUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+            className="mt-6 inline-flex items-center justify-center rounded-lg border border-[#1a3324] px-6 py-3 text-sm font-bold text-[#1a3324] transition-colors hover:bg-[#f4f7f4]"
+          >
+            Suscribirme por $149 USD/mes
+          </a>
+        </section>
+
+        <footer className="rounded-3xl border border-gray-100 bg-white p-6 text-center text-xs text-gray-500 shadow-md">
+          <h2 className="text-lg font-semibold text-gray-800">Quién está detrás</h2>
+          <p className="mx-auto mt-2 max-w-3xl leading-relaxed">
+            VitiCampo es una herramienta de apoyo agronómico creada para facilitar el trabajo técnico. La decisión final siempre corresponde al profesional matriculado.
+          </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-5">
+            <a href="#privacidad" className="font-semibold text-[#1a3324] underline">Política de Privacidad</a>
+            <a href="#terminos" className="font-semibold text-[#1a3324] underline">Términos de Uso</a>
+          </div>
+          <div className="mx-auto mt-5 grid max-w-3xl gap-3 text-left sm:grid-cols-2">
+            <p id="privacidad" className="rounded-xl bg-[#f4f7f4] p-4">
+              <strong>Política de Privacidad:</strong> los datos, observaciones y diagnósticos de cada asesor son privados y confidenciales, y se usan únicamente para prestar el servicio solicitado.
+            </p>
+            <p id="terminos" className="rounded-xl bg-[#f4f7f4] p-4">
+              <strong>Términos de Uso:</strong> VitiCampo brinda apoyo técnico orientativo y no reemplaza la evaluación ni la prescripción profesional del ingeniero agrónomo matriculado.
+            </p>
+          </div>
+          <p className="mt-5">© {new Date().getFullYear()} VitiCampo. Herramienta de apoyo técnico. Tus datos son privados y confidenciales.</p>
         </footer>
       </div>
     </main>
