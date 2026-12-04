@@ -86,20 +86,20 @@ export default function Page(): JSX.Element {
               <p className="mt-4 text-sm font-semibold text-amber-900">Severidad: moderada</p>
             </div>
 
-            <ol className="space-y-3">
+            <ul className="space-y-3">
               <li className="rounded-xl border border-gray-200 p-4 text-sm text-gray-700">
-                <span className="font-bold text-[#1a3324]">1. Verificar...</span>{" "}
+                <span className="font-bold text-[#1a3324]">1. Verificar</span>{" "}
                 humedad del suelo y presión hídrica antes de ajustar el riego.
               </li>
               <li className="rounded-xl border border-gray-200 p-4 text-sm text-gray-700">
-                <span className="font-bold text-[#1a3324]">2. Confirmar...</span>{" "}
+                <span className="font-bold text-[#1a3324]">2. Confirmar</span>{" "}
                 con inspección foliar si existen signos de mildiu, oídio o deficiencia nutricional.
               </li>
               <li className="rounded-xl border border-gray-200 p-4 text-sm text-gray-700">
-                <span className="font-bold text-[#1a3324]">3. Monitorear...</span>{" "}
+                <span className="font-bold text-[#1a3324]">3. Monitorear</span>{" "}
                 la evolución en 48 a 72 horas y aplicar únicamente acciones validadas por el ingeniero agrónomo.
               </li>
-            </ol>
+            </ul>
           </div>
         </section>
 
@@ -211,7 +211,9 @@ export default function Page(): JSX.Element {
         <footer className="rounded-3xl border border-gray-100 bg-white p-6 text-center text-xs text-gray-500 shadow-md">
           <h2 className="text-lg font-semibold text-gray-800">Quién está detrás</h2>
           <p className="mx-auto mt-2 max-w-3xl leading-relaxed">
-            VitiCampo es una herramienta de apoyo agronómico creada para facilitar el trabajo técnico. La decisión final siempre corresponde al profesional matriculado.
+            VitiCampo es una herramienta de apoyo agronómico desarrollada por Karol Menjoulet desde Argentina, creada para facilitar el trabajo técnico diario en el viñedo. La decisión y prescripción final siempre corresponden al profesional matriculado.
+            <br />
+            Contacto directo: <a href="mailto:kmenjoulet@gmail.com" className="font-semibold text-[#1a3324] underline">kmenjoulet@gmail.com</a>
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-5">
             <a href="#privacidad" className="font-semibold text-[#1a3324] underline">Política de Privacidad</a>
